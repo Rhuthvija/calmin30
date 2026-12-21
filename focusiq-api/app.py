@@ -1,45 +1,42 @@
 """
-FocusIQ Prediction API (v4 -- 8-feature model)
------------------------------------------------
-Serves the retrained Random Forest (focus_score) and SVM (procrastination_risk)
-models. Dropped: failures, famrel, absences (low predictive weight, high user
-friction). Added: exercise_done.
-
-Run locally:
-    pip install -r requirements.txt
-    python app.py
+FocusIQ Prediction API (v5 -- trained on real CalmIn30 survey data)
+--------------------------------------------------------------------
+Both models are Ridge regressions trained on 45 validated student responses
+(consent + attention-check filtered). Input: stress_level (1-10).
+Public datasets were benchmarked and excluded (worse than baseline).
 
 Endpoints:
     GET  /health
-    POST /predict
+    POST /predict   body: {"stress_level": 7}   (extra fields are ignored)
 """
 
 import os
 import joblib
+import pandas as pd
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-rf_model      = joblib.load(os.path.join(BASE_DIR, "focus_rf_model.joblib"))
-svm_model     = joblib.load(os.path.join(BASE_DIR, "procrastination_svm_model.joblib"))
-scaler        = joblib.load(os.path.join(BASE_DIR, "feature_scaler.joblib"))
-label_encoder = joblib.load(os.path.join(BASE_DIR, "procrastination_label_encoder.joblib"))
-FEATURE_ORDER = joblib.load(os.path.join(BASE_DIR, "feature_order.joblib"))
-# ['study_hours','sleep_hours','phone_usage_hrs','stress_level',
-#  'motivation_level','freetime','goout','exercise_done']
+# Loaded ONCE at startup -> each prediction takes well under 1 ms
+focus_model = joblib.load(os.path.join(BASE_DIR, "focus_model.pkl"))
+proc_model = joblib.load(os.path.join(BASE_DIR, "procrastination_model.pkl"))
 
-FEATURE_BOUNDS = {
-    "study_hours":     (0, 12),
-    "sleep_hours":      (0, 12),
-    "phone_usage_hrs":  (0, 14),
-    "stress_level":     (1, 10),
-    "motivation_level": (1, 10),
-    "freetime":         (1, 5),
-    "goout":            (1, 5),
-    "exercise_done":    (0, 1),
-}
+MODEL_VERSION = "v5-survey-45"
+
+
+def to_percent(score_1_to_5):
+    """Survey scale 1-5 -> 0-100, so the website keeps showing percentages."""
+    pct = (score_1_to_5 - 1) / 4 * 100
+    return round(max(0, min(100, pct)), 1)
+
+
+def risk_label(score_1_to_5):
+    if score_1_to_5 < 2.5:
+        return "Low"
+    if score_1_to_5 < 3.5:
+        return "Medium"
+    return "High"
 
 
 @app.after_request
@@ -52,11 +49,8 @@ def add_cors_headers(response):
 
 @app.route("/health", methods=["GET"])
 def health():
-    return jsonify({
-        "status": "ok",
-        "models_loaded": True,
-        "expected_features": FEATURE_ORDER
-    })
+    return jsonify({"status": "ok", "model_version": MODEL_VERSION,
+                    "expected_features": ["stress_level"]})
 
 
 @app.route("/predict", methods=["POST", "OPTIONS"])
@@ -67,39 +61,28 @@ def predict():
     data = request.get_json(silent=True)
     if data is None:
         return jsonify({"error": "Request body must be JSON"}), 400
+    if "stress_level" not in data:
+        return jsonify({"error": "Missing required field: stress_level"}), 400
 
-    missing = [f for f in FEATURE_ORDER if f not in data]
-    if missing:
-        return jsonify({"error": f"Missing required fields: {missing}"}), 400
+    try:
+        stress = float(data["stress_level"])
+    except (TypeError, ValueError):
+        return jsonify({"error": "stress_level must be a number"}), 400
+    stress = max(1, min(10, stress))  # same 1-10 range as the survey
 
-    values = []
-    for feat in FEATURE_ORDER:
-        try:
-            v = float(data[feat])
-        except (TypeError, ValueError):
-            return jsonify({"error": f"Field '{feat}' must be a number"}), 400
-        lo, hi = FEATURE_BOUNDS[feat]
-        v = max(lo, min(hi, v))
-        values.append(v)
-
-    X_scaled = scaler.transform([values])
-
-    focus_score = float(rf_model.predict(X_scaled)[0])
-    focus_score = round(max(0, min(100, focus_score)), 1)
-
-    proc_encoded = svm_model.predict(X_scaled)[0]
-    proc_label = label_encoder.inverse_transform([proc_encoded])[0]
-    proc_probabilities = svm_model.predict_proba(X_scaled)[0]
-    proc_confidence = round(float(max(proc_probabilities)) * 100, 1)
+    X = pd.DataFrame({"stress": [stress]})  # same column name the model was trained on
+    focus = float(focus_model.predict(X)[0])
+    proc = float(proc_model.predict(X)[0])
 
     return jsonify({
-        "focus_score": focus_score,
-        "procrastination_risk": proc_label,
-        "procrastination_confidence_pct": proc_confidence
+        "focus_score": to_percent(focus),               # 0-100
+        "procrastination_risk": risk_label(proc),       # Low / Medium / High
+        "procrastination_score": to_percent(proc),      # 0-100
+        "model_version": MODEL_VERSION,
     })
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
-    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
-    app.run(host="0.0.0.0", port=port, debug=debug_mode)
+    app.run(host="0.0.0.0", port=port,
+            debug=os.environ.get("FLASK_DEBUG", "false").lower() == "true")
