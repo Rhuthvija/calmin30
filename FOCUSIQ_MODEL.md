@@ -1,256 +1,124 @@
-# 🤖 FocusIQ – Predicting Focus & Procrastination Using Machine Learning
+# 🤖 FocusIQ: Predicting Focus & Procrastination from Real Student Data
 
-## Overview
+FocusIQ is the machine-learning part of **CalmIn30**. A student answers a 30-second check-in, and FocusIQ predicts their **focus score** and **procrastination risk** for the day.
 
-FocusIQ is the machine learning component behind the **CalmIn30** platform.
-
-The idea for this project came from a simple question:
-
-> *Can everyday habits such as sleep, phone usage, stress, and study time be used to estimate how focused a student is likely to be?*
-
-To explore this, I built a machine learning pipeline that predicts a student's **Focus Score** and estimates their **Procrastination Risk** based on behavioural and lifestyle data.
-
-The model is intended to provide meaningful insights that can encourage healthier study habits rather than simply measuring productivity.
+> **Version 5** (Dec 2026): retrained from scratch on a survey I designed and ran myself, after testing and rejecting two public datasets.
 
 ---
 
-## Project Resources
+## 1. Why I rebuilt the model
 
-📓 Notebook: https://drive.google.com/file/d/1-fhg6pCtatUlo8im9Xaz6Gjy2zRf1blt/view?usp=sharing
+Earlier versions (v1–v4) were trained on the UCI *Student Performance* dataset (`student-mat.csv`). It describes Portuguese secondary-school students and their grades, not focus. "Focus" had to be invented from other columns, so the model was learning a made-up target.
 
-📊 Dataset: https://drive.google.com/file/d/1JD3CRBqb4daqyLtT07NXZiofeMY0Y_cw/view?usp=sharing
+For v5 I wanted the target to be **something students actually report about their own focus**.
 
----
+## 2. Collecting the data
 
-## Problem Statement
+I designed a Google Form survey for college students:
 
-Many students struggle with maintaining focus due to multiple factors that interact with one another.
+| Section | Questions |
+|---|---|
+| Lifestyle | sleep hours, bedtime, sleep quality, screen time, phone use before bed, study hours, exercise days, caffeine, stress (1–10) |
+| Focus (5-point agree scale) | *I could focus for 25 minutes without getting distracted* · *My mind wandered often* · *I finished the tasks I planned* · *I delayed starting my tasks* · *I left things to the last minute* |
+| Quality control | consent question, attention-check question |
 
-Instead of looking at only one metric, FocusIQ considers several daily habits together to identify patterns that influence concentration and productivity.
+**61 responses → 45 clean rows** after:
+- removing 2 rows without consent
+- removing 14 rows that failed the attention check
+- parsing free-text answers ("3 hrs 45 mins" → 3.75, "6-7" → 6.5) and capping impossible values (e.g. sleep > 14 h)
+- handling double-ticked grid answers: close answers are averaged, contradictory ones (e.g. *Strongly disagree* + *Strongly agree*) are set to missing
 
-The goal is to help students better understand the relationship between their routines and their ability to focus.
+### Targets
+- **Focus score (1–5):** the average of the 5 focus items. The 3 negatively worded items are reverse-scored with `6 − x`, so a higher score always means better focus.
+- **Procrastination (1–5):** the average of *delayed start* and *last minute*.
 
----
+## 3. What the data showed
 
-## Input Features
+Correlation with focus score (n = 45):
 
-The model uses the following features for prediction:
+| Feature | r | Direction makes sense? |
+|---|---|---|
+| **Stress** | **−0.56** | ✅ more stress → worse focus |
+| Exercise days | +0.19 | ✅ |
+| Sleep hours | +0.16 | ✅ |
+| Caffeine | −0.15 | ✅ |
+| Study hours | +0.15 | ✅ |
+| Phone before bed | −0.12 | ✅ |
+| Bedtime (later) | −0.10 | ✅ |
+| Screen time | −0.07 | ≈ no effect |
 
-- Sleep Hours
-- Study Hours
-- Phone Usage
-- Stress Level
-- Motivation Level
-- Exercise Duration
+Every direction is plausible, but only **stress** is strong. Average focus score by stress level:
 
-These features were selected because they have a direct influence on focus, productivity, and academic performance.
+| Stress | Avg focus (1–5) | Students |
+|---|---|---|
+| 1–3 | 3.32 | 11 |
+| 4–6 | 2.85 | 14 |
+| 7–10 | 2.39 | 20 |
 
----
+Stress also predicts procrastination (r = **+0.41**).
 
-## Machine Learning Pipeline
+## 4. Public datasets: tested and rejected
 
-The project follows a standard machine learning workflow:
+Before settling on 45 rows, I cleaned two free public datasets, mapped their answers onto my survey's scales, trained on them, and **tested on my 45 real students**.
 
-1. Data Collection
-2. Data Cleaning & Preprocessing
-3. Feature Selection
-4. Feature Scaling
-5. Model Training
-6. Model Evaluation
-7. Prediction Generation
+Average error on my students (lower is better):
 
----
+| Trained on | Model | Error |
+|---|---|---|
+| *Guess the average for everyone* | — | **0.609** |
+| Student Insomnia dataset (1,787 rows, 809 duplicates removed → 978) | Ridge | 0.679 ❌ |
+| Student Insomnia dataset | Random Forest | 0.616 ❌ |
+| Sleep Patterns of College Students (1,220 rows) | Ridge | 0.705 ❌ |
+| Sleep Patterns of College Students | Random Forest | 0.752 ❌ |
+| Insomnia + my survey combined | Ridge | 0.654 ❌ |
+| **My survey only (Leave-One-Out)** | **Ridge, stress** | **0.487 ✅** |
 
-## Models Used
+**Every model trained on public data did worse than simply guessing the average.** The reasons:
+- *Sleep Patterns*: its features have almost zero correlation with concentration (|r| ≤ 0.06). The answers behave like noise.
+- *Insomnia*: the relationships point the **wrong way** (more sleep → worse focus, r = −0.33; more exercise → worse focus, r = −0.38), the opposite of my survey and of common sense.
 
-### Random Forest Regressor
+Cleaning fixes *format* problems (duplicates, units, typos). It can't fix data whose *content* is noisy or contradictory, so I didn't use either dataset.
 
-Used to predict the student's **Focus Score**.
-
----
-
-### Support Vector Machine (SVM)
-
-Used to classify the user's **Procrastination Risk** as Low, Medium, or High.
-
----
-
-### K-Means Clustering
-
-Used to identify groups of students with similar behavioural patterns, enabling more personalized insights.
-
----
-
-## Prediction Workflow
+## 5. The model
 
 ```
-User Lifestyle Data
-        │
-        ▼
-Data Preprocessing
-        │
-        ▼
-Feature Scaling
-        │
-        ▼
-Machine Learning Models
-        │
-        ▼
-Focus Score
-+
-Procrastination Risk
-        │
-        ▼
-Personalized Insights
+SimpleImputer(median) → StandardScaler → Ridge(alpha = 1.0)
+input: stress (1–10)
 ```
 
----
+| Target | Guess-average error | FocusIQ error (Leave-One-Out) |
+|---|---|---|
+| Focus score | 0.609 | **0.487** |
 
-## Technologies Used
+**Why so simple?**
+- With 45 rows, Leave-One-Out testing is the honest way to measure error: train on 44 students, predict the 45th, and repeat 45 times.
+- Adding sleep and exercise made the model *worse* (0.514). With this little data, weak features add more noise than signal.
+- Ridge regularisation keeps the model from chasing noise.
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Jupyter Notebook
+The API shows scores as 0–100 (`(score − 1) / 4 × 100`) and labels procrastination as Low (< 2.5), Medium (2.5–3.5) or High (≥ 3.5).
 
----
+## 6. The data flywheel
 
-## Integration with CalmIn30
+45 rows is a pilot, so the app is built to grow its own dataset:
 
-FocusIQ serves as the prediction engine for the CalmIn30 web application.
+1. Every FocusIQ check-in on the website is saved anonymously to a **Supabase** (Postgres) table, with database-level range checks.
+2. Each row also stores the model's prediction and model version, so accuracy can be tracked over time.
+3. `focusiq-api/train.py` pulls all check-ins, retrains, and compares the new model with the current one **only on app check-ins the current model has never seen**. It replaces the model only if the new one is better.
 
-The web application collects user inputs through an interactive interface and passes them to the machine learning model, which generates predictions and personalized productivity insights.
+As the app collects more check-ins, sleep, exercise and the other features can be re-tested and added once they actually help.
 
-This separation keeps the machine learning pipeline independent while enabling integration into a user-friendly application.
+## 7. Limitations (honest)
 
----
+- 45 students, mostly from my own network, so the sample isn't representative.
+- Everything is self-reported, on a single day.
+- The prediction is an estimate for self-reflection, **not a diagnosis**.
 
-## Sample Prediction
+## Files
 
-Below is an example of a prediction generated by FocusIQ.
-
-<img width="1540" height="1100" alt="image" src="https://github.com/user-attachments/assets/2582a750-8d6a-4137-a070-7f1693f51f47" />
-
-### Prediction Results
-
-For the given user inputs:
-
-- 😴 Sleep: **6.5 hours**
-- 😰 Stress Level: **5**
-- 📱 Phone Usage: **3 hours**
-- 📚 Study Hours: **3 hours**
-- 🔥 Motivation: **6**
-- 🏃 Exercise: **No**
-
-The model predicts:
-
-| Output | Result |
-|---------|--------|
-| 🎯 Focus Score | **28 / 100** |
-| ⚠️ Procrastination Risk | **Low** |
-
----
-
-## Personalized Suggestions
-
-Instead of only predicting a score, FocusIQ generates simple recommendations based on the user's inputs.
-
-Example:
-
-> 🏃 **Add some physical activity to your daily routine.**
-
-Future recommendations may include:
-
-- 😴 Increase sleep duration.
-- 📱 Reduce phone usage while studying.
-- 📚 Increase focused study sessions.
-- 🧘 Practice mindfulness or grounding exercises.
-- 🎯 Set realistic daily study goals.
-- 🚶 Include regular physical activity.
-- ☕ Take structured breaks using techniques such as the Pomodoro method.
-
-The objective is to provide practical, easy-to-follow suggestions that encourage healthier habits and improved productivity rather than simply displaying prediction results.
-
----
-
-## Why These Recommendations Matter
-
-FocusIQ is designed as a **decision-support tool**, not a replacement for professional guidance.
-
-The recommendations are intended to help users:
-
-- Recognize lifestyle patterns affecting concentration.
-- Build healthier study routines.
-- Improve consistency over time.
-- Reduce procrastination through small, achievable changes.
-- Develop greater self-awareness regarding daily habits.
-
-## Understanding the Results
-
-FocusIQ generates two outputs:
-
-### 🎯 Focus Score
-
-A numerical score representing the user's estimated ability to concentrate based on their current habits.
-
-| Score | Interpretation |
-|-------:|----------------|
-| **80–100** | Excellent focus and healthy productivity habits. |
-| **60–79** | Good focus, with room for improvement. |
-| **40–59** | Moderate focus. Some daily habits may be affecting productivity. |
-| **Below 40** | Low focus. Lifestyle changes are recommended to improve concentration. |
-
----
-
-### ⚠️ Procrastination Risk
-
-The model also classifies the likelihood of procrastination into three categories:
-
-- 🟢 **Low Risk** – Consistent study habits and healthy routines.
-- 🟡 **Medium Risk** – Some habits may be reducing productivity.
-- 🔴 **High Risk** – Strong indicators of procrastination; targeted interventions are recommended.
-
----
-
-## Personalized Recommendations
-
-Based on the predicted Focus Score and Procrastination Risk, FocusIQ provides practical suggestions to help users improve their daily routines.
-
-Examples include:
-
-- 😴 Improve sleep duration and maintain a consistent sleep schedule.
-- 📱 Reduce phone usage during study sessions.
-- 📚 Break study sessions into shorter, focused intervals.
-- 🌿 Practice grounding or breathing exercises before studying.
-- 🚶 Include light physical activity or stretching during breaks.
-- 🎯 Set small, achievable daily goals to maintain motivation.
-
-These recommendations are intended to encourage gradual habit improvements rather than immediate changes.
-
----
-
-## Conclusion
-
-FocusIQ demonstrates how machine learning can be applied to everyday behavioural data to generate meaningful insights into student productivity.
-
-Rather than replacing personal judgment, the model acts as a supportive tool that helps users recognize patterns in their daily habits and make informed decisions to improve focus, reduce procrastination, and build healthier study routines.
-
-When integrated with the CalmIn30 web application, these predictions become more actionable by combining AI-driven insights with practical wellness techniques such as guided breathing, grounding exercises, and focus timers.
-
-## Future Improvements
-
-- Improve model performance using larger datasets
-- Experiment with Gradient Boosting and XGBoost
-- Add Explainable AI (SHAP/LIME)
-- Train on real user data with consent
-- Deploy the model as an API for seamless web integration
-
----
-
-
-## Author
-
-**Rhuthvija**
-
+| File | What it is |
+|---|---|
+| `focusiq-api/app.py` | Flask API: `/predict`, `/checkin`, `/health` |
+| `focusiq-api/focus_model.pkl`, `procrastination_model.pkl` | trained pipelines (scikit-learn 1.6.1) |
+| `focusiq-api/schema.sql` | Supabase table definition |
+| `focusiq-api/survey_seed.csv` | the 45 clean survey responses (anonymous) |
+| `focusiq-api/train.py` | retraining script |

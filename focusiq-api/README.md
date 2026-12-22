@@ -1,73 +1,67 @@
 # FocusIQ API
 
-Serves the trained FocusIQ models (Random Forest for `focus_score`, SVM for
-`procrastination_risk`) over HTTP as JSON.
+A Flask API that serves the FocusIQ models (v5, trained on CalmIn30 survey data) and saves anonymous check-ins to Supabase. See [`../FOCUSIQ_MODEL.md`](../FOCUSIQ_MODEL.md) for how the model was built.
 
-## Run locally
-
-```bash
-pip install -r requirements.txt
-python app.py
-```
-
-Then it's live at `http://127.0.0.1:5001` (or the port in the `PORT` environment variable).
+**Live:** https://calmin30-gkam.onrender.com/health
 
 ## Endpoints
 
 ### `GET /health`
-Quick check that the service is up and which fields `/predict` expects.
+```json
+{"status": "ok", "model_version": "v5-survey-45", "expected_features": ["stress_level"], "database_configured": true}
+```
 
 ### `POST /predict`
-Body (all 8 fields required, all numeric; values outside the ranges below are clipped):
-
-| Field | Range |
-| --- | --- |
-| `study_hours` | 0–12 |
-| `sleep_hours` | 0–12 |
-| `phone_usage_hrs` | 0–14 |
-| `stress_level` | 1–10 |
-| `motivation_level` | 1–10 |
-| `freetime` | 1–5 |
-| `goout` | 1–5 |
-| `exercise_done` | 0 or 1 |
-
+Returns a prediction only; nothing is saved.
 ```json
-{
-  "study_hours": 6,
-  "sleep_hours": 8,
-  "phone_usage_hrs": 3,
-  "stress_level": 4,
-  "motivation_level": 7,
-  "freetime": 3,
-  "goout": 2,
-  "exercise_done": 1
-}
+{"stress_level": 7}
 ```
+
+### `POST /checkin`
+Validates the answers, computes today's focus score from them, predicts, and saves the row to Supabase.
+
+| Field | Range | Required |
+|---|---|---|
+| `stress_level` | 1–10 | ✅ |
+| `focus_25min`, `mind_wandered`, `finished_tasks`, `delayed_start`, `last_minute` | 1–5 (1 = Strongly disagree … 5 = Strongly agree) | ✅ |
+| `sleep_hours` | 0–14 | optional |
+| `exercise_days` | 0–7 | optional |
+| `study_hours` | 0–16 | optional |
+| `caffeine` | 0–5 | optional |
+| `phone_before_bed` | 0–2 | optional |
+| `bedtime` | 0–3 | optional |
 
 Response:
-
 ```json
-{
-  "focus_score": 71.1,
-  "procrastination_risk": "Low",
-  "procrastination_confidence_pct": 42.6
-}
+{"focus_score": 30.8, "procrastination_risk": "High", "procrastination_score": 75.8,
+ "your_focus_today": 20.0, "saved": true, "model_version": "v5-survey-45"}
 ```
+Out-of-range values get a `400` with a `details` list. If the database is down, the user still gets their result, with `"saved": false`.
 
-Tested with: a "good habits" profile (returned focus 71.1, Low risk) and a
-"poor habits" profile (returned focus 26.5, High risk, 88% confidence) — both
-directionally correct. Missing fields and non-numeric values return a 400 with
-a clear error message.
+## Environment variables (set in Render, never commit them)
 
-## Deploying
+| Name | What |
+|---|---|
+| `SUPABASE_URL` | `https://<project>.supabase.co` |
+| `SUPABASE_SERVICE_KEY` | Supabase **service_role** key (server-side only) |
+| `ALLOWED_ORIGIN` | the website's URL (CORS); defaults to `*` |
+| `PYTHON_VERSION` | `3.11.9` |
 
-This is a standard Flask app — deploys as-is to Render, Railway, Fly.io, or
-any host that runs a Python web service. Before going live:
+## Database
 
-1. In `app.py`, change `Access-Control-Allow-Origin: "*"` to your actual
-   Caffeine domain, so only your site can call the API from a browser.
-2. Don't run with `debug=True` in production — use a WSGI server like
-   `gunicorn app:app` instead of `python app.py`.
-3. Make sure the host's Python installs `scikit-learn==1.8.0` (see
-   `model_manifest.json`) — a different sklearn version can fail to load
-   the `.joblib` files or silently change predictions.
+Run `schema.sql` once in the Supabase SQL Editor (it creates the `checkins` table with range checks and row-level security on). Then import `survey_seed.csv` to load the 45 original survey responses.
+
+## Retraining
+
+```bash
+export SUPABASE_URL=...  SUPABASE_SERVICE_KEY=...
+python train.py          # report only
+python train.py --save   # save new models if they beat the current ones on unseen check-ins
+```
+Keep `scikit-learn==1.6.1` everywhere: a model saved with one version may not load in another.
+
+## Run locally
+```bash
+pip install -r requirements.txt
+python app.py            # http://127.0.0.1:5001
+```
