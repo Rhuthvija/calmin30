@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CalmIn30 — You're safe here</title>
+<title>CalmIn30 — You're safe now</title>
 <meta name="description" content="A quiet place to breathe. Breathing techniques, guided rest, calm sounds and a gentle focus timer for anxiety, panic and ADHD. No login.">
 <meta name="theme-color" content="#1c2430">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
@@ -29,9 +29,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* the photo look: a light film grade + grain, shared by every picture */
 .ph { position: relative; overflow: hidden; background: #222; }
-.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.86) contrast(.94) brightness(.97); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.88) contrast(1.02) sepia(.1); }
 .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(10,8,6,.42) 100%); }
-.grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+.grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* header */
@@ -45,8 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 /* ============ HOME ============ */
 .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr minmax(320px, 36vw); align-items: center; gap: 6vw; padding: 120px 8vw 90px;
   background: #3a4a5a; isolation: isolate; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -80px; z-index: -1; background: url(img/home.jpg) center 60% / cover; filter: blur(60px) saturate(.9) brightness(.82); }
-.hero h1 { font-size: clamp(56px, 8vw, 116px); line-height: .95; margin: 0; text-shadow: 0 2px 30px rgba(20,25,35,.25); }
+.hero::before { content: ""; position: absolute; inset: -80px; z-index: -1; background: url(img/home.jpg) center 60% / cover; filter: blur(60px) saturate(.9) brightness(.72); }
+.hero h1 { font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; font-weight: 400; margin: 0; text-shadow: 0 2px 30px rgba(20,25,35,.25); }
 .hero h1 em { font-style: italic; }
 .hero p { color: var(--soft); max-width: 380px; margin: 26px 0 0; font-size: 17px; }
 .step { display: inline-flex; gap: 14px; align-items: center; margin-top: 40px; padding: 15px 30px; border: 1px solid rgba(243,238,230,.55); border-radius: 999px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; transition: background .4s; }
@@ -92,12 +92,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ============ DISC (breathe / unwind): a flat disc cut into slices ============ */
 .dialpage { position: relative; min-height: 100vh; overflow: hidden; background: #100f0c; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 100px 8vw 60px; gap: 5vw; }
-.dialbg { position: absolute; inset: -60px; z-index: 0; background-size: cover; background-position: center; filter: blur(50px) brightness(.42) saturate(.85); transition: opacity 1.4s ease; }
+.dialbg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; filter: brightness(.5) saturate(.88) sepia(.12); transition: opacity 1.4s ease; }
+.dialbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,8,.55), rgba(12,10,8,.1) 55%, rgba(12,10,8,.35)); }
 .dialbg.b { opacity: 0; }
 .dialpage > *:not(.dialbg):not(.top) { position: relative; z-index: 1; }
 .dialhead h2 { font-size: clamp(42px, 5vw, 64px); margin: 0; }
 .dialhead p { color: var(--soft); max-width: 320px; margin: 10px 0 0; }
-.dialhead .hint { padding: 0; margin-top: 26px; color: var(--faint); }
+.dialhead .quote { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.4; color: rgba(243,238,230,.78); max-width: 300px; margin: 30px 0 0; }
 .disc { position: relative; width: min(80vh, 52vw, 680px); aspect-ratio: 1; user-select: none; -webkit-user-select: none; }
 .disc svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .disc .slice { cursor: pointer; transition: opacity .7s ease; opacity: .45; outline: none; }
@@ -116,7 +117,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 /* ============ INSIDE (breathing + guided rest) ============ */
 .inside { position: fixed; inset: 0; z-index: 20; }
 .inside > .ph { position: absolute; inset: 0; }
-.inside > .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(14,16,20,.28); }
+.inside > .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 50%, rgba(14,16,20,.38), rgba(14,16,20,.18) 70%); }
 .inside .top { z-index: 5; }
 .cue { position: absolute; z-index: 4; left: 50%; top: 47%; transform: translate(-50%, -50%); text-align: center; width: min(640px, 88vw); }
 .cue .say { font-family: var(--serif); font-style: italic; font-size: clamp(40px, 6vw, 66px); line-height: 1.1; text-shadow: 0 2px 30px rgba(10,12,18,.45); transition: opacity .8s; min-height: 1.2em; }
@@ -182,12 +183,12 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .hero .frame img { object-position: 62% 50%; }
   .hero .words { position: absolute; z-index: 3; left: 26px; right: 26px; top: 96px; }
   .hero .step { margin-top: 26px; }
-  .hero h1 { font-size: 64px; }
+  .hero h1 { font-size: 46px; }
   .doors .head { padding: 0 22px; }
   .drow { gap: 14px; margin-top: 30px; } .door { flex-basis: 58vw; }
   .door .cap { left: 16px; bottom: 14px; } .door .cap b { font-size: 26px; } .door .cap span { font-size: 12px; }
   .dialpage { display: block; padding: 84px 22px 40px; text-align: center; }
-  .dialhead p { margin: 8px auto 0; } .dialhead .hint { margin-top: 14px; }
+  .dialhead p { margin: 8px auto 0; } .dialhead .quote { margin: 16px auto 0; font-size: 18px; }
   .disc { width: min(92vw, 60vh); margin: 30px auto 0; }
   .disc .center p { display: none; } .disc .center .k { display: none; } .disc .lbl { display: none; } .disc .center b { font-size: 26px; }
   .panel { display: block; } .panel > .ph { min-height: 34vh; height: 34vh; } .panel .side { padding: 40px 22px 70px; }
@@ -203,10 +204,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 <!-- ===================== HOME ===================== -->
 <section class="page" id="p-home">
   <div class="hero">
-    <div class="top"><a href="#home" class="brand">CalmIn30</a><nav><a href="#breathe">Breathe</a><a href="#unwind">Unwind</a><a href="#listen">Listen</a><a href="#focus">Focus</a></nav></div>
+    <div class="top"><a href="#home" class="brand">CalmIn30</a><nav><a href="#breathe">Breathe</a><a href="#unwind/ground">Unwind</a><a href="#listen">Listen</a><a href="#focus">Focus</a></nav></div>
     <div class="words">
-      <h1 class="serif">You're safe<br><em>here.</em></h1>
-      <p>Stay for one breath, or for thirty. Nothing to sign up for. Nothing to get right.</p>
+      <h1 class="serif">You're safe now.<br><em>Just breathe.</em></h1>
+      <p>Slow down. You've already arrived.</p>
       <a class="step" href="#doors" id="stepIn">Step inside <span aria-hidden="true">→</span></a>
     </div>
     <div class="ph frame"><img src="img/home.jpg" alt="A small sailboat on a still sea at dusk"></div>
@@ -216,16 +217,16 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
     <div class="head"><h2 class="serif">Where would you like to go?</h2>
     <p class="sub">Take your time.</p></div>
     <div class="drow" id="drow">
-      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Green hills at dusk" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>4 ways to breathe · 1–5 min</span></div></div></a>
-      <a class="door" href="#unwind"><div class="ph"><img src="img/door-unwind.jpg" alt="A book and a cup of tea in soft morning light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Unwind</b><span>guided rest · 2–4 min</span></div></div></a>
-      <a class="door" href="#listen"><div class="ph"><img src="img/door-listen.jpg" alt="Rain on a window, a lamp glowing" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Listen</b><span>rain, sea, wind, a deep hum</span></div></div></a>
+      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Green hills at dusk" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>4 ways to breathe · 30 sec – 1 min</span></div></div></a>
+      <a class="door" href="#unwind/ground"><div class="ph"><img src="img/door-unwind.jpg" alt="A book and a cup of tea in soft morning light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Unwind</b><span>five senses · 1 min</span></div></div></a>
+      <a class="door" href="#listen"><div class="ph"><img src="img/door-listen.jpg" alt="Rain on a window, a lamp glowing" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Listen</b><span>rain, sea, forest, om</span></div></div></a>
       <a class="door" href="#focus"><div class="ph"><img src="img/door-focus.jpg" alt="A library in golden light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Focus</b><span>a gentle timer</span></div></div></a>
     </div>
     <div class="unsure">
       <button id="unsureBtn">Tell us how today feels.</button>
       <div class="choices" id="choices">
         <a href="#breathe/sigh">My heart is racing</a>
-        <a href="#unwind/leaves">My thoughts won't slow down</a>
+        <a href="#unwind/ground">My thoughts won't slow down</a>
         <a href="#breathe/night">I can't sleep</a>
       </div>
   </div></div>
@@ -240,8 +241,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 <section class="page" id="p-breathe">
   <div class="dialpage" id="breatheDial">
     <div class="dialbg a"></div><div class="dialbg b"></div>
-    <div class="top"><a href="#home" class="brand">CalmIn30</a><nav><a href="#breathe">Breathe</a><a href="#unwind">Unwind</a><a href="#listen">Listen</a><a href="#focus">Focus</a></nav></div>
-    <div class="dialhead"><h2 class="serif">Breathe</h2><p>Four ways to breathe. Choose one, then follow the light.</p><p class="hint caps">hover to see · click to begin</p></div>
+    <div class="top"><a href="#home" class="brand">CalmIn30</a><nav><a href="#breathe">Breathe</a><a href="#unwind/ground">Unwind</a><a href="#listen">Listen</a><a href="#focus">Focus</a></nav></div>
+    <div class="dialhead"><h2 class="serif">Breathe</h2><p>Four ways to breathe. Choose one, then follow the light.</p><p class="quote">“Your breath is always with you. Let it bring you home.”</p></div>
     <div class="disc" aria-label="Breathe techniques">
       <svg viewBox="0 0 1000 1000"><defs></defs><g class="spin"></g></svg>
       <div class="center"><div><div class="fade"><span class="k caps"></span><b></b><p></p></div><a class="step" href="#">Begin <span aria-hidden="true">→</span></a></div></div>
@@ -249,18 +250,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   </div>
 </section>
 
-<!-- ===================== UNWIND (disc) ===================== -->
-<section class="page" id="p-unwind">
-  <div class="dialpage" id="unwindDial">
-    <div class="dialbg a"></div><div class="dialbg b"></div>
-    <div class="top"><a href="#home" class="brand">CalmIn30</a><nav><a href="#breathe">Breathe</a><a href="#unwind">Unwind</a><a href="#listen">Listen</a><a href="#focus">Focus</a></nav></div>
-    <div class="dialhead"><h2 class="serif">Unwind</h2><p>Short guided rests. Read slowly, one line at a time.</p><p class="hint caps">hover to see · click to begin</p></div>
-    <div class="disc" aria-label="Unwind sessions">
-      <svg viewBox="0 0 1000 1000"><defs></defs><g class="spin"></g></svg>
-      <div class="center"><div><div class="fade"><span class="k caps"></span><b></b><p></p></div><a class="step" href="#">Begin <span aria-hidden="true">→</span></a></div></div>
-    </div>
-  </div>
-</section>
 
 <!-- ===================== INSIDE: breathing / rest ===================== -->
 <section class="page" id="p-inside">
@@ -289,7 +278,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
     <div class="side">
       <div class="top" style="position:static;padding:0 0 60px"><a href="#home" class="brand">CalmIn30</a></div>
       <h2 class="serif">Listen</h2>
-      <p class="sub">Soft sound, made right here in your browser. Mix them if you like. They keep playing while you breathe.</p>
+      <p class="sub">Soft sound to sit with. Mix them if you like. They keep playing while you breathe.</p>
       <div id="soundList"></div>
       <div class="sleep"><span>Stop after</span><button data-m="0" class="on">never</button><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">60 min</button><span id="sleepLeft"></span></div>
     </div>
@@ -351,52 +340,28 @@ function chime() { [392, 523.25, 659.25].forEach((f, i) => setTimeout(() => tone
 /* ---------- content ---------- */
 // breath step: [what to say, seconds, kind: in | top | hold | out]
 const BREATHE = {
-  sigh: { name: "The Old Tree", kind: "physiological sigh", for: "when your heart is racing", img: "img/breathe-sigh.jpg", pos: "50% 60%", mins: 1,
+  sigh: { name: "The Old Tree", kind: "physiological sigh", for: "when your heart is racing", img: "img/breathe-sigh.jpg", pos: "50% 60%", mins: .5,
     steps: [["breathe in", 2, "in"], ["a little more", 1, "top"], ["and let it all go", 6, "out"]],
     intro: "Two breaths in through the nose, then one long breath out through the mouth." },
-  box: { name: "Morning Light", kind: "box breathing", for: "to steady yourself", img: "img/breathe-box.jpg", pos: "40% 45%", mins: 3,
+  box: { name: "Morning Light", kind: "box breathing", for: "to steady yourself", img: "img/breathe-box.jpg", pos: "40% 45%", mins: 1,
     steps: [["breathe in", 4, "in"], ["hold", 4, "hold"], ["breathe out", 4, "out"], ["hold", 4, "hold"]],
     intro: "In for four, hold for four, out for four, hold for four." },
-  night: { name: "Night Rain", kind: "4 · 7 · 8 breathing", for: "to fall asleep", img: "img/breathe-sleep.jpg", pos: "50% 50%", mins: 3,
+  night: { name: "Night Rain", kind: "4 · 7 · 8 breathing", for: "to fall asleep", img: "img/breathe-sleep.jpg", pos: "50% 50%", mins: 1,
     steps: [["breathe in", 4, "in"], ["hold", 7, "hold"], ["breathe out slowly", 8, "out"]],
     intro: "In through the nose for four, hold for seven, out slowly through the mouth for eight." },
-  field: { name: "The Open Field", kind: "slow, even breathing", for: "for everyday calm", img: "img/breathe-field.jpg", pos: "50% 64%", mins: 5,
+  field: { name: "The Open Field", kind: "slow, even breathing", for: "for everyday calm", img: "img/breathe-field.jpg", pos: "50% 64%", mins: 1,
     steps: [["breathe in", 5.5, "in"], ["breathe out", 5.5, "out"]],
     intro: "Slow, even breaths. About five and a half seconds in, five and a half out." }
 };
 // rest step: [title, text, seconds]
 const UNWIND = {
-  bodyscan: { name: "Body Scan", kind: "4 min", for: "release tension you didn't notice", img: "img/unwind-bodyscan.jpg", pos: "50% 55%", steps: [
-    ["Settle in", "Sit or lie down. Let your eyes close, or soften your gaze.", 16],
-    ["Your feet", "Notice your feet. Let them feel heavy, held by the floor.", 24],
-    ["Your legs", "Let the calves, knees and thighs soften.", 24],
-    ["Your belly", "Feel it rise and fall. Nothing to fix. Just notice.", 24],
-    ["Your chest", "Let your breath find its own pace.", 24],
-    ["Your hands", "Let the fingers uncurl. Let the arms grow heavy.", 24],
-    ["Your shoulders", "Let them drop, away from your ears.", 22],
-    ["Your face", "Unclench your jaw. Soften the space between your eyes.", 24],
-    ["All of you", "Feel your whole body at once. Resting. Safe.", 26]] },
-  pmr: { name: "Let Go", kind: "4 min", for: "when stress sits in your body", img: "img/unwind-letgo.jpg", pos: "60% 55%", steps: [
-    ["Get ready", "You'll gently tense, then release, a few muscles. Never to the point of pain.", 14],
-    ["Hands", "Make two soft fists. Squeeze… and hold.", 6], ["Release", "Let go. Feel the warmth in your fingers.", 14],
-    ["Shoulders", "Lift them toward your ears. Hold.", 6], ["Release", "Let them fall. Notice the difference.", 14],
-    ["Face", "Scrunch your whole face. Hold.", 6], ["Release", "Let it all go smooth.", 14],
-    ["Legs", "Press your feet into the floor. Hold.", 6], ["Release", "Let go completely.", 14],
-    ["Rest", "If anything is still tight, breathe into it. You did well.", 24]] },
-  leaves: { name: "Leaves on a Stream", kind: "3 min", for: "when thoughts won't slow down", img: "img/unwind-leaves.jpg", pos: "50% 70%", steps: [
-    ["Settle", "Breathe slowly. Let your body be still.", 15],
-    ["The stream", "Imagine sitting beside a slow stream. Leaves drift past on the water.", 25],
-    ["A thought", "When a thought comes, place it on a leaf, and watch it float away.", 30],
-    ["Let them pass", "Worries, plans, memories. Each one gets a leaf. You don't have to follow.", 30],
-    ["If you drift", "If you get carried off by a thought, that's okay. Come back to the stream.", 25],
-    ["Come back", "Let the stream fade. One deep breath, and open your eyes.", 15]] },
-  ground: { name: "Five Senses", kind: "2 min", for: "to come back to the present", img: "img/unwind-senses.jpg", pos: "50% 60%", steps: [
-    ["Look", "Name five things you can see. Slowly.", 22],
-    ["Touch", "Four things you can feel. Your feet, your clothes, the air.", 20],
-    ["Listen", "Three things you can hear, near or far.", 18],
-    ["Smell", "Two things you can smell, or two smells you like.", 16],
-    ["Taste", "One thing you can taste. Or one slow sip of water.", 14],
-    ["Here", "You're here, right now. That's enough.", 14]] }
+  ground: { name: "Five Senses", kind: "1 min", for: "to come back to the present", img: "img/unwind-senses.jpg", pos: "50% 60%", steps: [
+    ["Look", "Name five things you can see.", 12],
+    ["Touch", "Four things you can feel. Your feet, your clothes, the air.", 11],
+    ["Listen", "Three things you can hear, near or far.", 10],
+    ["Smell", "Two things you can smell.", 8],
+    ["Taste", "One thing you can taste. Or one slow sip of water.", 8],
+    ["Here", "You're here, right now. That's enough.", 8]] }
 };
 
 /* ---------- the disc: a still circle cut into slices. Hover (or tap) a slice to see it, click to begin ---------- */
@@ -440,8 +405,7 @@ function disc(rootSel, data, base) {
   });
   pick(0, true);
 }
-disc("#breatheDial", BREATHE, "breathe"); disc("#unwindDial", UNWIND, "unwind");
-if (!canHover) $$(".dialhead .hint").forEach(h => h.textContent = "tap to see · tap again to begin");
+disc("#breatheDial", BREATHE, "breathe");
 
 /* ---------- inside: one engine for breathing and guided rest ---------- */
 let run = null, cur = null, mode = null, mins = 3, tones = store.get("tones") !== "0";
@@ -452,13 +416,13 @@ function stopRun() { if (run) { clearTimeout(run.t); clearInterval(run.c); run =
 function openInside(m, id) {
   stopRun(); mode = m; cur = m === "breathe" ? BREATHE[id] : UNWIND[id];
   $("#inImg").src = cur.img; $("#inImg").style.objectPosition = cur.pos;
-  $("#leave").href = "#" + m; $("#inKind").textContent = m === "breathe" ? cur.kind : "guided rest · " + cur.kind; $("#inName").textContent = cur.name;
+  $("#leave").href = m === "unwind" ? "#doors" : "#" + m; $("#inKind").textContent = m === "breathe" ? cur.kind : "guided rest · " + cur.kind; $("#inName").textContent = cur.name;
   $("#after").classList.remove("on"); $("#prog").style.width = 0;
   const line = $("#line"); line.style.transitionDuration = "1.2s"; line.style.width = "40px";
   if (m === "breathe") {
     mins = cur.mins;
     $("#say").textContent = cur.intro ? "" : ""; $("#say").textContent = "ready when you are"; $("#count").textContent = ""; $("#body").textContent = cur.intro; $("#body").style.display = "block";
-    $("#ctrls").innerHTML = [1, 3, 5].map(n => `<button class="pill len${n === mins ? " on" : ""}" data-m="${n}">${n} min</button>`).join("") + `<button class="pill main on" id="go">Begin</button>`;
+    $("#ctrls").innerHTML = [.5, 1].map(n => `<button class="pill len${n === mins ? " on" : ""}" data-m="${n}">${n < 1 ? "30 sec" : "1 min"}</button>`).join("") + `<button class="pill main on" id="go">Begin</button>`;
     $$("#ctrls .len").forEach(b => b.onclick = () => { if (run) return; mins = +b.dataset.m; $$("#ctrls .len").forEach(x => x.classList.toggle("on", x === b)); });
     $("#go").onclick = () => run ? endBreath(false) : startBreath();
   } else {
@@ -538,21 +502,93 @@ function noise(type) {
 }
 function src(type) { const s = audio().createBufferSource(); s.buffer = noise(type); s.loop = true; s.loopEnd = s.buffer.duration - .5; return s; }
 function lfo(a, rate, depth, param, base) { param.value = base; const o = a.createOscillator(), g = a.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(param); o.start(); return o; }
+/* Each sound plays a real recording from web/audio/ if one is there (file name in "file"),
+   otherwise a version made live in the browser. */
+function reverbNode(a, secs = 3.5, decay = 2.5) {
+  const c = a.createConvolver(), len = a.sampleRate * secs, ir = a.createBuffer(2, len, a.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+  c.buffer = ir; return c;
+}
 const SOUNDS = {
-  rain: { name: "Soft rain", d: "steady rain on a window", make(a, out) {
-    const n = src("pink"), hp = a.createBiquadFilter(), lp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 250; lp.type = "lowpass"; lp.frequency.value = 2400;
-    n.connect(hp).connect(lp).connect(out); n.start(); return () => n.stop(); } },
-  sea: { name: "The sea", d: "slow waves, about one every ten seconds", make(a, out) {
-    const n = src("brown"), n2 = src("pink"), m = a.createGain(), lp = a.createBiquadFilter(), g = a.createGain(); m.gain.value = .3; lp.type = "lowpass";
-    n2.connect(m).connect(lp); n.connect(lp); lp.connect(g).connect(out);
-    const l1 = lfo(a, .1, 380, lp.frequency, 640), l2 = lfo(a, .1, .38, g.gain, .5); n.start(); n2.start();
-    return () => { n.stop(); n2.stop(); l1.stop(); l2.stop(); }; } },
-  wind: { name: "Wind in the trees", d: "a soft, rising and falling breeze", make(a, out) {
-    const n = src("brown"), lp = a.createBiquadFilter(), g = a.createGain(); lp.type = "lowpass"; lp.frequency.value = 520; n.connect(lp).connect(g).connect(out);
-    const l = lfo(a, .045, .3, g.gain, .55); n.start(); return () => { n.stop(); l.stop(); }; } },
-  hum: { name: "Deep hum", d: "brown noise; many people with ADHD find it helps them focus", make(a, out) {
-    const n = src("brown"), lp = a.createBiquadFilter(), g = a.createGain(); lp.type = "lowpass"; lp.frequency.value = 400; g.gain.value = .75; n.connect(lp).connect(g).connect(out); n.start(); return () => n.stop(); } }
+  rain: { name: "Soft rain", d: "steady rain on a window", file: "audio/rain.mp3", make(a, out) {
+    const n = src("pink"), hp = a.createBiquadFilter(), lp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 300; lp.type = "lowpass"; lp.frequency.value = 2600;
+    n.connect(hp).connect(lp).connect(out); n.start();
+    let alive = true;
+    const drip = () => {   // single drops tapping the glass
+      if (!alive) return; const t = a.currentTime, b = src("white"), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = "bandpass"; f.frequency.value = 2500 + Math.random() * 3500; f.Q.value = 6;
+      g.gain.setValueAtTime(.12 + Math.random() * .1, t); g.gain.exponentialRampToValueAtTime(.001, t + .04);
+      b.connect(f).connect(g).connect(out); b.start(t); b.stop(t + .05); setTimeout(drip, 60 + Math.random() * 260);
+    };
+    drip(); return () => { alive = false; n.stop(); };
+  } },
+  sea: { name: "The sea", d: "waves rolling in and pulling back", file: "audio/sea.mp3", make(a, out) {
+    const body = src("brown"), foam = src("pink"), lp = a.createBiquadFilter(), bg = a.createGain(), hp = a.createBiquadFilter(), fg = a.createGain();
+    lp.type = "lowpass"; hp.type = "highpass"; hp.frequency.value = 2500; bg.gain.value = .2; fg.gain.value = 0; lp.frequency.value = 300;
+    body.connect(lp).connect(bg).connect(out); foam.connect(hp).connect(fg).connect(out); body.start(); foam.start();
+    let alive = true;
+    const wave = () => {   // each wave: swell, break, then the long hiss as it pulls back
+      if (!alive) return; const t = a.currentTime + .05, up = 2.6 + Math.random(), back = 4 + Math.random() * 2.5, peak = .75 + Math.random() * .25;
+      lp.frequency.cancelScheduledValues(t); bg.gain.cancelScheduledValues(t); fg.gain.cancelScheduledValues(t);
+      lp.frequency.setValueAtTime(lp.frequency.value, t); lp.frequency.linearRampToValueAtTime(1500, t + up); lp.frequency.exponentialRampToValueAtTime(280, t + up + back);
+      bg.gain.setValueAtTime(bg.gain.value, t); bg.gain.linearRampToValueAtTime(peak, t + up); bg.gain.linearRampToValueAtTime(.16, t + up + back);
+      fg.gain.setValueAtTime(0, t + up - .3); fg.gain.linearRampToValueAtTime(.22 * peak, t + up + .3); fg.gain.exponentialRampToValueAtTime(.002, t + up + back * .8);
+      setTimeout(wave, (up + back) * 1000 - 200);
+    };
+    wave(); return () => { alive = false; body.stop(); foam.stop(); };
+  } },
+  forest: { name: "Morning forest", d: "a light breeze and birds nearby", file: "audio/forest.mp3", make(a, out) {
+    const n = src("brown"), lp = a.createBiquadFilter(), g = a.createGain(), rv = reverbNode(a, 2.5, 3), wet = a.createGain();
+    lp.type = "lowpass"; lp.frequency.value = 420; n.connect(lp).connect(g).connect(out); const l = lfo(a, .05, .14, g.gain, .22); n.start();
+    wet.gain.value = .35; rv.connect(wet).connect(out);
+    let alive = true;
+    const call = () => {
+      if (!alive) return;
+      const t = a.currentTime + .05, kind = Math.random(), bus = a.createGain(), pan = a.createStereoPanner ? a.createStereoPanner() : a.createGain();
+      if (pan.pan) pan.pan.value = Math.random() * 1.6 - .8; bus.gain.value = .5 + Math.random() * .5; bus.connect(pan); pan.connect(out); pan.connect(rv);
+      const note = (st, f0, f1, dur, vol) => { const o = a.createOscillator(), e = a.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(f0, st); o.frequency.exponentialRampToValueAtTime(f1, st + dur);
+        e.gain.setValueAtTime(0, st); e.gain.linearRampToValueAtTime(vol, st + .015); e.gain.exponentialRampToValueAtTime(.0004, st + dur);
+        o.connect(e).connect(bus); o.start(st); o.stop(st + dur + .02); };
+      if (kind < .45) { const b = 3000 + Math.random() * 1500, k = 3 + (Math.random() * 4 | 0); for (let i = 0; i < k; i++) note(t + i * .11, b, b * 1.25, .08, .05); }   // quick chirps
+      else if (kind < .8) { const b = 1900 + Math.random() * 500; note(t, b, b * .78, .32, .06); note(t + .42, b * .9, b * .7, .4, .05); }                                // two-note whistle
+      else { const b = 2400; for (let i = 0; i < 6; i++) note(t + i * .07, b + i * 120, b + i * 120 + 300, .05, .035); }                                          // trill
+      setTimeout(call, 900 + Math.random() * 3200);
+    };
+    setTimeout(call, 600); return () => { alive = false; n.stop(); l.stop(); };
+  } },
+  om: { name: "Om", d: "a slow, deep chant, one breath at a time", file: "audio/om.mp3", make(a, out) {
+    // a deep male voice: buzzing source → three vocal-tract resonances that glide A → O → M
+    const f0 = 92, srcBus = a.createGain(); srcBus.gain.value = .7;
+    const oscs = [[f0, 0, 1], [f0, 7, .8], [f0 / 2, 0, .35]].map(([f, det, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = det; g.gain.value = v; o.connect(g).connect(srcBus); o.start(); return o; });
+    const vib = a.createOscillator(), vg = a.createGain(); vib.frequency.value = 4.6; vg.gain.value = 9; vib.connect(vg); oscs.forEach(o => vg.connect(o.detune)); vib.start();
+    const breath = src("pink"), bf = a.createBiquadFilter(), bgn = a.createGain(); bf.type = "bandpass"; bf.frequency.value = 1200; bf.Q.value = .8; bgn.gain.value = .015; breath.connect(bf).connect(bgn).connect(srcBus); breath.start();
+    const F = [[730, 9, 1], [1090, 11, .45], [2440, 13, .18]].map(([f, q, v]) => { const b = a.createBiquadFilter(), g = a.createGain(); b.type = "bandpass"; b.frequency.value = f; b.Q.value = q; g.gain.value = v; srcBus.connect(b).connect(g); return { b, g }; });
+    const mix = a.createGain(), tone = a.createBiquadFilter(), env = a.createGain(), rv = reverbNode(a, 4.5, 2.2), wet = a.createGain();
+    tone.type = "lowpass"; tone.frequency.value = 3200; env.gain.value = 0; wet.gain.value = .55;
+    F.forEach(x => x.g.connect(mix)); mix.connect(tone).connect(env); env.connect(out); env.connect(rv); rv.connect(wet).connect(out);
+    const VOWEL = { A: [730, 1090, 2440, 1, .45, .18], O: [430, 780, 2300, 1, .35, .1], M: [260, 900, 2200, 1, .04, .01] };
+    let alive = true;
+    const chant = () => {
+      if (!alive) return;
+      const t = a.currentTime + .05, set = (v, at, glide) => F.forEach((x, i) => { x.b.frequency.setTargetAtTime(VOWEL[v][i], at, glide); x.g.gain.setTargetAtTime(VOWEL[v][i + 3], at, glide); });
+      set("A", t, .05); tone.frequency.setTargetAtTime(3200, t, .1);
+      env.gain.cancelScheduledValues(t); env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(1, t + .9);   // breathe out into the sound
+      set("O", t + 1.8, .35); set("M", t + 3.4, .45); tone.frequency.setTargetAtTime(520, t + 3.4, .5);              // aaa… ooo… mmm
+      env.gain.setValueAtTime(1, t + 6.4); env.gain.linearRampToValueAtTime(0, t + 8);                                  // fade, then rest for the in-breath
+      setTimeout(chant, 10500);
+    };
+    chant();
+    return () => { alive = false; oscs.forEach(o => o.stop()); vib.stop(); breath.stop(); };
+  } }
 };
+// is there a real recording for this sound? (checked once, quietly)
+const hasFile = {};
+async function fileFor(id) {
+  const f = SOUNDS[id].file; if (!f) return null;
+  if (!(id in hasFile)) { try { const r = await fetch(f, { method: "HEAD" }); hasFile[id] = r.ok && (r.headers.get("content-type") || "").startsWith("audio"); } catch { hasFile[id] = false; } }
+  return hasFile[id] ? f : null;
+}
 const playing = {};
 $("#soundList").innerHTML = Object.entries(SOUNDS).map(([id, s]) =>
   `<div class="snd" data-s="${id}"><button class="play" aria-label="Play ${s.name}">▶</button><div class="t"><b>${s.name}</b><span>${s.d}</span></div><input type="range" min="0" max="1" step=".01" value=".55" aria-label="${s.name} volume"></div>`).join("");
@@ -566,8 +602,13 @@ $$(".snd").forEach(row => {
   btn.onclick = () => {
     if (playing[id]) return stopSound(id);
     const a = audio(), g = a.createGain(); g.gain.value = 0; g.connect(master);
-    playing[id] = { g, stop: SOUNDS[id].make(a, g) }; g.gain.setTargetAtTime(+vol.value, a.currentTime, 1);   // slow fade in
-    row.classList.add("on"); btn.textContent = "❚❚";
+    playing[id] = { g, stop: () => {} }; row.classList.add("on"); btn.textContent = "❚❚";
+    fileFor(id).then(f => {
+      if (!playing[id] || playing[id].g !== g) return;
+      if (f) { const el = new Audio(f); el.loop = true; el.crossOrigin = "anonymous"; const node = a.createMediaElementSource(el); node.connect(g); el.play().catch(() => {}); playing[id].stop = () => { el.pause(); el.src = ""; }; }
+      else playing[id].stop = SOUNDS[id].make(a, g);
+      g.gain.setTargetAtTime(+vol.value, a.currentTime, 1);   // slow fade in
+    });
   };
   vol.oninput = () => { if (playing[id]) playing[id].g.gain.setTargetAtTime(+vol.value, audio().currentTime, .2); };
 });
@@ -691,7 +732,8 @@ function route() {
   stopRun(); rIdx = -1;
   let page = "home";
   if ((a === "breathe" && BREATHE[b]) || (a === "unwind" && UNWIND[b])) { page = "inside"; openInside(a, b); }
-  else if (["breathe", "unwind", "listen", "focus", "focusiq"].includes(a)) page = a;
+  else if (a === "unwind") { location.replace("#unwind/ground"); return; }
+  else if (["breathe", "listen", "focus", "focusiq"].includes(a)) page = a;
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + page));
   if (a === "doors") { $("#doors").scrollIntoView(); return; }
   window.scrollTo(0, 0);
