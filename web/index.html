@@ -29,9 +29,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* the photo look: a light film grade + grain, shared by every picture */
 .ph { position: relative; overflow: hidden; background: #222; }
-.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.88) contrast(1.02) sepia(.1); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.95) contrast(1.03); }
 .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(10,8,6,.42) 100%); }
-.grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+.grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* header */
@@ -58,15 +58,15 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .doors .head { padding: 0 8vw; }
 .doors h2 { font-size: clamp(38px, 5vw, 60px); margin: 0; }
 .doors .sub { color: var(--soft); margin: 10px 0 0; }
-.drow { display: flex; gap: 22px; margin-top: 46px; will-change: transform; }
-.door { display: block; text-decoration: none; flex: 0 0 clamp(220px, 22vw, 330px); }
+.drow { display: flex; gap: 22px; margin-top: 34px; will-change: transform; }
+.door { display: block; text-decoration: none; flex: 0 0 min(clamp(220px, 22vw, 330px), calc((100vh - 400px) * .6)); }
 .door .ph { aspect-ratio: 3 / 5; border-radius: 999px 999px 6px 6px; transition: transform .9s ease; }
 .door:hover .ph { transform: translateY(-6px); }
 .door .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 55%, rgba(12,10,8,.65)); }
-.door .cap { position: absolute; z-index: 2; left: 24px; bottom: 22px; }
-.door .cap b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
-.door .cap span { font-size: 13px; color: var(--soft); }
-.unsure { margin-top: 40px; text-align: center; color: var(--soft); }
+.door .cap { position: absolute; z-index: 2; left: 20px; right: 14px; bottom: 22px; }
+.door .cap b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.1; }
+.door .cap span { font-size: 12.5px; color: var(--soft); white-space: nowrap; }
+.unsure { margin-top: 30px; text-align: center; color: var(--soft); }
 .unsure button { border-bottom: 1px solid var(--faint); padding-bottom: 2px; color: var(--ink); }
 .choices { display: none; justify-content: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 .choices.open { display: flex; animation: fade .8s ease; }
@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ============ DISC (breathe / unwind): a flat disc cut into slices ============ */
 .dialpage { position: relative; min-height: 100vh; overflow: hidden; background: #100f0c; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 100px 8vw 60px; gap: 5vw; }
-.dialbg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; filter: brightness(.5) saturate(.88) sepia(.12); transition: opacity 1.4s ease; }
+.dialbg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; filter: brightness(.6) saturate(.95); transition: opacity 1.4s ease; }
 .dialbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,8,.55), rgba(12,10,8,.1) 55%, rgba(12,10,8,.35)); }
 .dialbg.b { opacity: 0; }
 .dialpage > *:not(.dialbg):not(.top) { position: relative; z-index: 1; }
@@ -217,9 +217,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
     <div class="head"><h2 class="serif">Where would you like to go?</h2>
     <p class="sub">Take your time.</p></div>
     <div class="drow" id="drow">
-      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Green hills at dusk" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>4 ways to breathe · 30 sec – 1 min</span></div></div></a>
+      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Green hills at dusk" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>30 sec – 1 min</span></div></div></a>
       <a class="door" href="#unwind/ground"><div class="ph"><img src="img/door-unwind.jpg" alt="A book and a cup of tea in soft morning light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Unwind</b><span>five senses · 1 min</span></div></div></a>
-      <a class="door" href="#listen"><div class="ph"><img src="img/door-listen.jpg" alt="Rain on a window, a lamp glowing" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Listen</b><span>rain, sea, forest, om</span></div></div></a>
+      <a class="door" href="#listen"><div class="ph"><img src="img/door-listen.jpg" alt="Rain on a window, a lamp glowing" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Listen</b><span>4 soft sounds</span></div></div></a>
       <a class="door" href="#focus"><div class="ph"><img src="img/door-focus.jpg" alt="A library in golden light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Focus</b><span>a gentle timer</span></div></div></a>
     </div>
     <div class="unsure">
