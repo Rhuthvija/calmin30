@@ -2,7 +2,7 @@
 
 **Calming tools for students dealing with anxiety, panic attacks and ADHD**, plus **FocusIQ**, a small ML model trained on real student survey data that predicts focus and procrastination risk.
 
-🔗 **Live site:** YOUR-SITE-LINK
+🔗 **Live site:** https://calmin30-1.onrender.com
 🔗 **API:** https://calmin30-gkam.onrender.com/health
 
 ---
@@ -10,12 +10,10 @@
 ## What's inside
 
 **For calm**
-- 🌬️ **6 breathing techniques:** physiological sigh, box, 4-7-8, coherent, longer exhale, equal breathing
-- 🧘 **6 guided meditations:** body scan, progressive muscle relaxation, safe place, loving-kindness, mindful pause, leaves on a stream (optional voice guidance)
-- 🌿 **5-4-3-2-1 grounding**
-- 🌧️ **Calm sounds**, synthesised live in the browser: rain, ocean, forest, singing bowl, brown noise, with a sleep timer
-- 🌅 **Immersive animated scenes**: golden hour, forest light, anime rain, night calm (canvas, around 60 fps)
-- ⏳ **Focus reset timer** for ADHD: 2-minute reset, 25-minute sprint, 5-minute break
+- 🌬️ **Breathe:** 4 techniques on a still, sliced disc: physiological sigh (panic), box breathing, 4-7-8 (sleep), slow even breathing. Inside, a full-screen photo with a single line of light that widens and narrows with each breath.
+- 🧘 **Unwind:** 4 short guided rests (body scan, letting go of tension, leaves on a stream, five senses), shown one calm line at a time
+- 🌧️ **Listen:** rain, sea, wind and a deep hum, synthesised live in the browser, with a sleep timer
+- ⏳ **Focus:** a gentle timer for ADHD (2-min reset, 25-min sprint, 5-min break)
 
 **For insight**
 - ✦ **FocusIQ check-in**: 30 seconds and anonymous. It predicts your focus and procrastination risk, then points you to the tool that helps most.
@@ -44,7 +42,7 @@ Full write-up: [FOCUSIQ_MODEL.md](FOCUSIQ_MODEL.md) · Website details: [WEB_APP
 
 ## Tech stack
 
-HTML · CSS · JavaScript (Canvas, Web Audio, Speech Synthesis) · Python · Flask · scikit-learn · pandas · Supabase (Postgres) · Render
+HTML · CSS · JavaScript (SVG, Web Audio) · Python · Flask · scikit-learn · pandas · Supabase (Postgres) · Render
 
 ## Safety
 

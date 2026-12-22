@@ -1,42 +1,33 @@
 # 🌸 CalmIn30: the web application
 
-🔗 **Live:** YOUR-SITE-LINK
+🔗 **Live:** https://calmin30-1.onrender.com
 
-CalmIn30 is designed for the moment someone needs it: during a panic spike, a spiral of overthinking, or when focus just won't come. The first screen calms you before you click anything, with an orb that breathes slowly in and out (5.5 seconds each way).
+CalmIn30 is designed for the moment someone needs it: a panic spike, a spiral of overthinking, or a day when focus won't come. It should feel like a quiet place, not an app.
 
 ## Design principles
+- **Calm first.** No sign-up, no pop-ups, nothing moving that you didn't ask for. The home page is one still photo and one sentence: *You're safe here.*
+- **Doors, not menus.** Scrolling down, four arched doors (Breathe, Unwind, Listen, Focus) drift slowly sideways in a loop. Each is a different place with its own photo and colour.
+- **Fewer choices.** Four techniques per room, shown on a still disc cut into slices. Hover (or tap) a slice to see it in the centre; click to begin.
+- **Insight is optional.** FocusIQ appears only as a small link after an exercise and in the footer.
+- **Accessible.** Keyboard focus on every slice, `aria-live` breathing cues, `prefers-reduced-motion` support, readable contrast, and phone-friendly tap behaviour (first tap previews, second tap opens).
 
-- **Calm first.** No sign-up, no pop-ups, nothing to install. The first thing you see is something to breathe with.
-- **Route by feeling.** "How are you feeling right now?" sends *Panicking* to the physiological sigh, *Overthinking* to grounding, *Can't sleep* to 4-7-8, and so on.
-- **A different place.** Animated scenes (golden hour, forest light, anime rain, night) and an immersive full-screen mode make the exercise feel like stepping outside.
-- **Insight is optional.** FocusIQ appears as a small link after an exercise, never as an interruption.
-- **Accessible.** Keyboard focus styles, `aria-live` breathing cues, `prefers-reduced-motion` support, readable contrast over every scene, and a bottom tab bar on phones.
-
-## Features
-
-| Area | Details |
+## Rooms
+| Room | What's inside |
 |---|---|
-| Breathing | 6 techniques with an animated orb and progress ring, 1 / 3 / 5 min / unlimited, soft tones, voice guidance |
-| Meditations | 6 step-by-step sessions; the body scan and muscle relaxation light up a body figure; pause and resume |
-| Grounding | 5-4-3-2-1 with optional typed answers |
-| Sounds | rain, ocean, forest, singing bowl, brown noise; synthesised with the Web Audio API (no audio files); fade in/out, mixing, sleep timer; rain and forest change the scene |
-| Scenes | painted live on a `<canvas>`: sun flare, rainbow lens streaks, dust and doves; sunbeams, pollen and leaves; rainbow, rain, splash sparkles and window drops; stars and shooting stars |
-| Focus timer | 2-minute reset, 25-minute sprint, 5-minute break, with a chime |
-| FocusIQ | intro → one question per screen → result with a tip that links to the right tool; handles the API's cold start ("Waking up FocusIQ…") |
-| Safety | Tele-MANAS 14416 and 112 on the home page |
+| Breathe | The Old Tree (physiological sigh), Morning Light (box), Night Rain (4-7-8), The Open Field (slow, even breathing). 1 / 3 / 5 minutes, optional soft tone, a "line of light" that follows the breath |
+| Unwind | Body Scan, Let Go (muscle relaxation), Leaves on a Stream, Five Senses (grounding); one line at a time, pause and resume |
+| Listen | Soft rain, the sea, wind in the trees, deep hum (brown noise), made with the Web Audio API (no audio files); mix them, plus a sleep timer |
+| Focus | 2-min reset, 25-min sprint, 5-min break, with a soft chime |
+| FocusIQ | 7 one-at-a-time questions → predicted focus score and procrastination risk from the FocusIQ API, plus one tip that links to the right room |
 
 ## Tech
-
-One self-contained file, `web/index.html`: vanilla HTML, CSS and JavaScript with no framework and no build step.
-- **Canvas 2D** for the scenes (pre-rendered glow sprites, frame-rate-independent motion, paused when the tab is hidden)
-- **Web Audio API** for sound synthesis (pink and brown noise, filters, LFOs, a generated reverb)
-- **Speech Synthesis API** for voice guidance
-- **Fetch** to the FocusIQ API on Render
+One static page, `web/index.html` (vanilla HTML, CSS and JavaScript, no framework, no build step), plus photos in `web/img/`. Each spot on the page has its own image file, so any photo can be swapped by replacing one file.
 
 ## Deploying
+Render → **Static Site** → Root Directory `web`, Publish Directory `.`, no build command. The FocusIQ API's `ALLOWED_ORIGIN` is set to this site's URL.
 
-Render → **Static Site** → Root Directory `web`, Publish Directory `.`, no build command. Then set `ALLOWED_ORIGIN` on the API to the site's URL.
+## Image credits
+The photos in `web/img/` are placeholders collected for design reference. They will be replaced with licensed images (Unsplash / Pexels or self-generated) before public promotion.
 
 ## History
-
-v1–v2 were built with Caffeine (an AI app builder). v3 was rebuilt by hand as a static site, to remove the platform dependency and add the scenes, techniques and step-by-step check-in.
+v1–v2 were built with Caffeine (an AI app builder). v3 was rebuilt by hand as a static site.
