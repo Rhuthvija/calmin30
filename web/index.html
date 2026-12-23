@@ -210,14 +210,14 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
       <p>Slow down. You've already arrived.</p>
       <a class="step" href="#doors" id="stepIn">Step inside <span aria-hidden="true">→</span></a>
     </div>
-    <div class="ph frame"><img src="img/home.jpg" alt="A small sailboat on a still sea at dusk"></div>
+    <div class="ph frame"><img src="img/home.jpg" alt="Bare trees reflected in a misty lake"></div>
   </div>
 
   <div class="doors" id="doors"><div class="stick">
     <div class="head"><h2 class="serif">Where would you like to go?</h2>
     <p class="sub">Take your time.</p></div>
     <div class="drow" id="drow">
-      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Wildflowers on a hill above the clouds" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>30 sec – 1 min</span></div></div></a>
+      <a class="door" href="#breathe"><div class="ph"><img src="img/door-breathe.jpg" alt="Wildflowers on a hill above the clouds" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Breathe</b><span>30 sec – 5 min</span></div></div></a>
       <a class="door" href="#unwind/ground"><div class="ph"><img src="img/door-unwind.jpg" alt="An open book and yellow flowers on soft sheets" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Unwind</b><span>five senses · 1 min</span></div></div></a>
       <a class="door" href="#listen"><div class="ph"><img src="img/door-listen.jpg" alt="Rain on a window, a lamp glowing" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Listen</b><span>4 soft sounds</span></div></div></a>
       <a class="door" href="#focus"><div class="ph"><img src="img/door-focus.jpg" alt="A library in golden light" style="object-position:50% 50%" loading="lazy"><div class="cap"><b>Focus</b><span>a gentle timer</span></div></div></a>
@@ -422,7 +422,7 @@ function openInside(m, id) {
   if (m === "breathe") {
     mins = cur.mins;
     $("#say").textContent = cur.intro ? "" : ""; $("#say").textContent = "ready when you are"; $("#count").textContent = ""; $("#body").textContent = cur.intro; $("#body").style.display = "block";
-    $("#ctrls").innerHTML = [.5, 1].map(n => `<button class="pill len${n === mins ? " on" : ""}" data-m="${n}">${n < 1 ? "30 sec" : "1 min"}</button>`).join("") + `<button class="pill main on" id="go">Begin</button>`;
+    $("#ctrls").innerHTML = [.5, 1, 5].map(n => `<button class="pill len${n === mins ? " on" : ""}" data-m="${n}">${n < 1 ? "30 sec" : n + " min"}</button>`).join("") + `<button class="pill main on" id="go">Begin</button>`;
     $$("#ctrls .len").forEach(b => b.onclick = () => { if (run) return; mins = +b.dataset.m; $$("#ctrls .len").forEach(x => x.classList.toggle("on", x === b)); });
     $("#go").onclick = () => run ? endBreath(false) : startBreath();
   } else {
@@ -557,7 +557,7 @@ const SOUNDS = {
     };
     setTimeout(call, 600); return () => { alive = false; n.stop(); l.stop(); };
   } },
-  om: { name: "Om", d: "a slow, deep chant, one breath at a time", file: "audio/om.mp3", make(a, out) {
+  om: { name: "Om chant", d: "a deep human voice, one slow Om at a time", file: "audio/om.mp3", make(a, out) {
     // a deep male voice: buzzing source → three vocal-tract resonances that glide A → O → M
     const f0 = 92, srcBus = a.createGain(); srcBus.gain.value = .7;
     const oscs = [[f0, 0, 1], [f0, 7, .8], [f0 / 2, 0, .35]].map(([f, det, v]) => { const o = a.createOscillator(), g = a.createGain(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = det; g.gain.value = v; o.connect(g).connect(srcBus); o.start(); return o; });
